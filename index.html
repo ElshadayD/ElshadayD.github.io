@@ -923,6 +923,34 @@
         font-size: 1.7rem;
         margin: 40px 0 16px;
       }
+      .studies {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .studies .art {
+        color: #000;
+        background: color-mix(in srgb, currentColor 5%, transparent);
+      }
+      [data-theme="dark"] .studies .art {
+        color: var(--ink);
+      }
+      .tags {
+        margin-top: auto;
+        padding-top: 12px;
+      }
+      .tag {
+        display: inline-block;
+        font-size: 0.8rem;
+        color: var(--p);
+        border: 1px solid var(--line);
+        border-radius: 99px;
+        padding: 0 10px;
+        margin-right: 6px;
+      }
+      @media (max-width: 920px) {
+        .studies {
+          grid-template-columns: 1fr;
+        }
+      }
     </style>
 
   </head>
@@ -1075,58 +1103,8 @@
         </div>
       </section>
       <section class="page" id="skills">
-        <h2>Research interests</h2>
-        <div class="grid">
-          <article class="row">
-            <svg
-              class="art"
-              viewBox="0 0 320 120"
-              aria-hidden="true"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M80 30L160 20" opacity=".35" />
-              <path d="M80 30L160 47" opacity=".35" />
-              <path d="M80 30L160 73" opacity=".35" />
-              <path d="M80 30L160 100" opacity=".35" />
-              <path d="M80 60L160 20" opacity=".35" />
-              <path d="M80 60L160 47" opacity=".35" />
-              <path d="M80 60L160 73" opacity=".35" />
-              <path d="M80 60L160 100" opacity=".35" />
-              <path d="M80 90L160 20" opacity=".35" />
-              <path d="M80 90L160 47" opacity=".35" />
-              <path d="M80 90L160 73" opacity=".35" />
-              <path d="M80 90L160 100" opacity=".35" />
-              <path d="M160 20L240 42" opacity=".35" />
-              <path d="M160 20L240 78" opacity=".35" />
-              <path d="M160 47L240 42" opacity=".35" />
-              <path d="M160 47L240 78" opacity=".35" />
-              <path d="M160 73L240 42" opacity=".35" />
-              <path d="M160 73L240 78" opacity=".35" />
-              <path d="M160 100L240 42" opacity=".35" />
-              <path d="M160 100L240 78" opacity=".35" />
-              <circle cx="80" cy="30" r="7" fill="currentColor" />
-              <circle cx="80" cy="60" r="7" fill="currentColor" />
-              <circle cx="80" cy="90" r="7" fill="currentColor" />
-              <circle cx="160" cy="20" r="7" fill="currentColor" />
-              <circle cx="160" cy="47" r="7" fill="currentColor" />
-              <circle cx="160" cy="73" r="7" fill="currentColor" />
-              <circle cx="160" cy="100" r="7" fill="currentColor" />
-              <circle cx="240" cy="42" r="7" fill="currentColor" />
-              <circle cx="240" cy="78" r="7" fill="currentColor" />
-            </svg>
-
-            <div>
-              <h3>Machine Learning and Deep Learning</h3>
-              <p>
-                Representation learning, transfer learning, continual learning,
-                model adaptation, and efficient learning methods.
-              </p>
-            </div>
-          </article>
+        <h2>Research</h2>
+        <div class="grid studies">
           <article class="row">
             <svg
               class="art"
@@ -1151,123 +1129,32 @@
               <rect x="205" y="28" width="80" height="64" rx="10" />
               <path d="M220 47h50M220 60h38M220 73h46" />
             </svg>
-
-            <div>
-              <h3>Natural Language and Speech Technologies</h3>
-              <p>
-                Natural language processing, multilingual models, speech
-                recognition, machine translation, and language understanding.
-              </p>
-            </div>
+            <div class="eyebrow">ONGOING</div>
+            <h3>A Comparative Study of Pretrained Speech Models for Afar Speech Recognition</h3>
+            <div class="tags"><span class="tag">Afar</span><span class="tag">Pretrained models</span></div>
           </article>
           <article class="row">
-            <svg
-              class="art"
-              viewBox="0 0 320 120"
-              aria-hidden="true"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <rect x="36" y="8" width="44" height="30" rx="5" />
-              <path d="M46 18h24M46 28h16" />
-              <rect x="36" y="45" width="44" height="30" rx="5" />
-              <path d="m40 70 13-14 9 9 7-6 8 11" />
-              <path d="M42 97v6M50 91v18M58 84v32M66 93v14M74 97v6" />
-              <path d="M84 23 148 55M84 60h62M84 100l64-35" opacity=".5" />
-              <circle cx="175" cy="60" r="27" />
-              <path
-                d="m175 45 4 11 11 4-11 4-4 11-4-11-11-4 11-4zM204 60h50m-9-8 9 8-9 8"
-              />
-              <circle cx="276" cy="60" r="14" fill="currentColor" />
+            <svg class="art" viewBox="0 0 320 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M40 18C120 18 130 60 205 60M40 32C110 32 130 60 205 60M40 46C100 46 130 60 205 60M40 60H205M40 74C100 74 130 60 205 60M40 88C110 88 130 60 205 60M40 102C120 102 130 60 205 60" opacity=".55" />
+              <g fill="currentColor" stroke="none"><circle cx="40" cy="18" r="5" /><circle cx="40" cy="32" r="5" /><circle cx="40" cy="46" r="5" /><circle cx="40" cy="60" r="5" /><circle cx="40" cy="74" r="5" /><circle cx="40" cy="88" r="5" /><circle cx="40" cy="102" r="5" /></g>
+              <rect x="205" y="30" width="80" height="60" rx="10" />
+              <path d="M225 52v16M235 44v32M245 50v20M255 40v40M265 52v16" />
             </svg>
-
-            <div>
-              <h3>Generative and Multimodal AI</h3>
-              <p>
-                Large language models, foundation models, retrieval-augmented
-                generation, and learning across text, audio, and visual
-                modalities.
-              </p>
-            </div>
+            <div class="eyebrow">ONGOING</div>
+            <h3>Multilingual Automatic Speech Recognition for Seven Ethiopian Languages: A Study of Sequential Fine-Tuning and Replay-Based Learning</h3>
+            <div class="tags"><span class="tag">Seven languages</span><span class="tag">Continual learning</span></div>
           </article>
           <article class="row">
-            <svg
-              class="art"
-              viewBox="0 0 320 120"
-              aria-hidden="true"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path
-                d="M110 14 152 29v30c0 25-18 39-42 49-24-10-42-24-42-49V29z"
-              />
-              <path d="m92 60 13 13 24-27" />
-              <circle cx="212" cy="52" r="28" />
-              <path d="m232 73 26 27M200 62V52M212 62V40M224 62V48" />
+            <svg class="art" viewBox="0 0 320 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M50 52v16M63 40v40M76 26v68M89 46v28M102 34v52M115 50v20M128 42v36M141 54v12" />
+              <path d="M160 60h24m-8-8 8 8-8 8" />
+              <path d="M240 24 284 96H196Z" />
+              <path d="M240 50v22M240 83v1" />
             </svg>
-
-            <div>
-              <h3>Intelligent Systems and Responsible AI</h3>
-              <p>
-                Information retrieval, knowledge-based systems, model
-                evaluation, explainable AI, and trustworthy machine learning.
-              </p>
-            </div>
+            <div class="eyebrow">ONGOING</div>
+            <h3>Identifying Harmful Content Directly from Speech</h3>
+            <div class="tags"><span class="tag">Speech</span><span class="tag">Harmful content</span></div>
           </article>
-          <article class="row">
-            <svg
-              class="art"
-              viewBox="0 0 320 120"
-              aria-hidden="true"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M50 12v92h220" />
-              <path d="M62 92 258 24" stroke-dasharray="6 6" />
-              <circle cx="75" cy="84" r="5" fill="currentColor" />
-              <circle cx="98" cy="90" r="5" fill="currentColor" />
-              <circle cx="118" cy="66" r="5" fill="currentColor" />
-              <circle cx="143" cy="72" r="5" fill="currentColor" />
-              <circle cx="165" cy="51" r="5" fill="currentColor" />
-              <circle cx="188" cy="61" r="5" fill="currentColor" />
-              <circle cx="210" cy="36" r="5" fill="currentColor" />
-              <circle cx="236" cy="43" r="5" fill="currentColor" />
-              <circle cx="252" cy="20" r="5" fill="currentColor" />
-            </svg>
-
-            <div>
-              <h3>Data Science and Computational Methods</h3>
-              <p>
-                Statistical learning, data mining, predictive modelling,
-                computational analysis, and data-driven discovery.
-              </p>
-            </div>
-          </article>
-        </div>
-        <h3 class="sub">Ongoing research</h3>
-        <div class="pub">
-          <div class="eyebrow">ONGOING</div>
-          <h3>
-            A Comparative Study of Pretrained Speech Models for Afar Speech
-            Recognition
-          </h3>
-        </div>
-        <div class="pub">
-          <div class="eyebrow">ONGOING</div>
-          <h3>
-            Multilingual Automatic Speech Recognition for Seven Ethiopian
-            Languages: A Study of Sequential Fine-Tuning, and Replay-Based
-            Learning
-          </h3>
         </div>
       </section>
       <section class="page" id="publications">
@@ -1549,31 +1436,6 @@
             >
           </article>
           
-          <article class="card" style="--glow: rgba(72, 177, 161, 0.18)">
-            <div class="idx">
-              <span>PROJECT / 02</span><span>SPEECH · ASR</span>
-            </div>
-            <h3>Tigrinya speech recognition</h3>
-            <p>
-              Fine-tuning pretrained speech models and studying cross-lingual
-              transfer for low-resource Tigrinya ASR.
-            </p>
-            <a
-              href="https://github.com/ElshadayD/Automatic_Speech_Recognition_For_Tigrinya"
-              target="_blank"
-              rel="noopener"
-              >Explore repository ↗</a
-            >
-            <div class="go">
-              <a
-                class="btn"
-                href="https://huggingface.co/Elshaday/amharic-adapted-mms-tigrinya-asr-model"
-                target="_blank"
-                rel="noopener"
-                >Use model</a
-              >
-            </div>
-          </article>
           
           <article
             class="card ongoing"
@@ -2022,15 +1884,6 @@
             "See recordings, progress and recent activity on a dashboard",
           ],
         ],
-        "Tigrinya speech": [
-          "Studies how Amharic speech recognition models can be adapted to Tigrinya, which has little public speech data.",
-          [
-            "Reached 26.2% word error rate with about 22 hours of Tigrinya speech (EthioASR benchmark: 31.86%)",
-            "A Tigrinya-specific tokenizer consistently improved results",
-            "LoRA worked better with 2 to 4 hours of data, full fine-tuning with 8 hours or more",
-            "Whisper-small-Amharic outperformed wav2vec2 at every data size",
-          ],
-        ],
         SimCLR: [
           "Tests whether a ResNet-50 pretrained with SimCLR on everyday images (CIFAR-100) can classify chest X-rays. The repository also includes a demo app that predicts normal or pneumonia and shows a heatmap. It is a research demo, not for clinical use.",
           [
@@ -2054,8 +1907,6 @@
             "Summarizes top entities, types, locations and mentions per document",
             "Exports to CSV, JSON and GraphML (for Gephi, yEd or Cytoscape)",
           ],
-        ],
-        ],
         ],
       };
       const pd = document.body.appendChild(document.createElement("dialog"));
