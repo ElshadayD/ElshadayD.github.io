@@ -951,6 +951,13 @@
           grid-template-columns: 1fr;
         }
       }
+      /* one section per screen */
+      #home,
+      .page {
+        min-height: calc(100vh - var(--head, 64px));
+        min-height: calc(100svh - var(--head, 64px));
+        scroll-margin-top: var(--head, 64px);
+      }
     </style>
 
   </head>
@@ -1651,6 +1658,12 @@
         $("menu").setAttribute("aria-expanded", n.classList.toggle("open"));
       const S = [...document.querySelectorAll("main>section")],
         head = document.querySelector("header");
+      const fit = () => {
+        if (!n.classList.contains("open"))
+          r.style.setProperty("--head", head.offsetHeight + "px");
+      };
+      addEventListener("resize", fit);
+      fit();
       function spy() {
         let cur = S[0];
         S.forEach((s) => {
