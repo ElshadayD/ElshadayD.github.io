@@ -1317,61 +1317,43 @@
               </figure></template
             >
           </article>
-          <article class="card" style="--glow: rgba(150, 116, 220, 0.2)">
+          <article class="card" style="--glow: rgba(16, 185, 129, 0.16)">
             <img
               class="cover"
-              src="images/Screenshot From 2026-12-27 15-04-20.png"
-              alt="AfarSpeech dashboard"
+              src="images/image1.png"
+              alt="Pseudo Labeler dashboard showing the dataset workflow"
             />
             <div class="idx">
-              <span>PROJECT / 03</span><span>SPEECH · LOW-RESOURCE</span>
+              <span></span><span>SPEECH · DATASETS</span>
             </div>
-            <h3>AfarSpeech</h3>
+            <h3>Pseudo Labeler</h3>
             <p>
-              An interactive workspace for Afar speech data. Record or upload
-              audio, transcribe it with fine-tuned models, correct results,
-              organize datasets, and review model performance.
+              Turns YouTube videos into speech-recognition datasets in any
+              language: collect videos, extract audio, cut short clips,
+              transcribe with Whisper, correct the text, and export
+              training-ready packages. Multi-user accounts with private,
+              duplicable projects.
             </p>
             <a
-              href="https://github.com/ElshadayD/afarspeech.git"
+              href="https://github.com/ElshadayD/asr-dataset-creator"
               target="_blank"
               rel="noopener"
               >Explore repository ↗</a
             >
-            <div class="go">
-              <a
-                class="btn"
-                href="https://huggingface.co/Elshaday/whisper-afar-finetuned"
-                target="_blank"
-                rel="noopener"
-                >Use model</a
-              >
-            </div>
             <template class="shots"
               ><figure>
-                <img data-cover alt="Dashboard" />
-                <figcaption>Dashboard</figcaption>
+                <img data-cover alt="Pseudo Labeler dashboard" />
+                <figcaption>Project dashboard and five-step workflow</figcaption>
               </figure>
               <figure>
                 <img
-                  src="images/Screenshot From 2026-12-27 15-04-20.png"
-                  alt="My Audio: recordings and transcripts"
+                  src="images/image2.png"
+                  alt="Transcription workspace with waveform players and editable transcripts"
                 />
-                <figcaption>My Audio: recordings and transcripts</figcaption>
-              </figure>
-              <figure>
-                <img
-                  src="images/Screenshot From 2026-12-27 15-04-27.png"
-                  alt="Dataset workspace"
-                />
-                <figcaption>Dataset workspace</figcaption>
-              </figure>
-              <figure>
-                <img
-                  src="images/Screenshot From 2026-12-27 15-05-01.png"
-                  alt="Transcription evaluation"
-                />
-                <figcaption>Transcription evaluation</figcaption>
+                <figcaption>
+                  Transcription workspace with waveform players and editable
+                  transcripts
+                </figcaption>
               </figure></template
             >
           </article>
@@ -1799,15 +1781,16 @@
             "Creates the final dubbed video",
           ],
         ],
-        AfarSpeech: [
-          "AfarSpeech is a web app for Afar, a language with little labelled speech data. It brings transcription, correction, dataset building and evaluation into one place, using my fine-tuned speech recognition models.",
+        "Pseudo Labeler": [
+          "Pseudo Labeler turns YouTube videos into speech-recognition datasets in any language. It collects videos, extracts clean audio, cuts short clips at natural pauses, transcribes them with Whisper, lets you correct the text, and exports training-ready packages. A FastAPI backend runs the pipeline in the background while a React interface guides each step.",
           [
-            "Upload or record audio, then transcribe one file or a batch",
-            "Correct transcripts in an editor with audio playback, split and merge segments, and approve the result",
-            "View subtitles and analytics, and export text",
-            "Build datasets from reviewed transcripts and export training-ready packages",
-            "Compare output with a reference using word and character error rates",
-            "See recordings, progress and recent activity on a dashboard",
+            "Collect videos from a YouTube channel, playlist or single link",
+            "Extract 16 kHz mono audio and cut 2–30 s clips at natural pauses",
+            "Transcribe with any Whisper model: built-in, from Hugging Face, or uploaded from your computer",
+            "Edit transcripts with waveform playback and auto-saving corrections",
+            "Detect and remove silent clips, and validate everything before export",
+            "Export CSV, JSON, JSONL, TXT, WAV + manifest, or Hugging Face datasets",
+            "Accounts with private projects you can create, duplicate, reset or delete",
           ],
         ],
         SimCLR: [
