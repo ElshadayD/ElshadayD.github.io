@@ -599,6 +599,14 @@
         grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
         gap: 16px;
       }
+      /* Display one project per row */
+#projects .grid {
+  grid-template-columns: 1fr;
+}
+
+#projects .card {
+  width: 100%;
+}
       .card,
       .row,
       .pub {
