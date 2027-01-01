@@ -602,7 +602,7 @@
       /* Projects: a restrained horizontal carousel with three cards visible on desktop. */
       #projects .project-carousel {
         position: relative;
-        padding: 0 48px;
+        padding: 0;
       }
       #projects .grid {
         display: flex;
@@ -612,18 +612,18 @@
         scroll-snap-type: x mandatory;
         scroll-behavior: smooth;
         scrollbar-width: none;
-        gap: 20px;
-        padding: 3px 2px 10px;
+        gap: 8px;
+        padding: 2px 1px 6px;
         overscroll-behavior-x: contain;
       }
       #projects .grid::-webkit-scrollbar { display: none; }
       #projects .card {
-        flex: 0 0 calc((100% - 40px) / 3);
+        flex: 0 0 calc((100% - 16px) / 3);
         min-width: 0;
         height: auto;
-        padding: 18px;
+        padding: 9px;
         border-radius: 14px;
-        gap: 8px;
+        gap: 3px;
         scroll-snap-align: start;
       }
       #projects .carousel-arrow {
@@ -649,7 +649,7 @@
       #projects .carousel-arrow:hover:not(:disabled) { border-color: var(--p); color: var(--p); }
       #projects .carousel-arrow:disabled { opacity: .25; cursor: default; box-shadow: none; }
       #projects .project-count {
-        margin: 2px 48px 0;
+        margin: 2px 36px 0;
         color: var(--mut);
         font-size: .88rem;
         text-align: right;
@@ -660,28 +660,38 @@
       @media (max-width: 640px) {
         #projects .project-carousel { padding: 0 38px; }
         #projects .carousel-arrow { width: 32px; height: 32px; font-size: 21px; }
-        #projects .card { flex-basis: 100%; padding: 15px; }
+        #projects .card { flex-basis: 100%; padding: 10px; }
+        #projects .cover { aspect-ratio: 16 / 10; }
         #projects .project-count { margin-right: 38px; margin-left: 38px; }
       }
       #projects .cover {
         aspect-ratio: 16 / 10;
-        margin-bottom: 8px;
+        object-fit: cover;
+        margin-bottom: 3px;
+      }
+      #projects .card .idx {
+        font-size: .72rem;
+        line-height: 1.1;
       }
       #projects .card h3 {
-        margin: 4px 0 2px;
-        line-height: 1.3;
+        margin: 2px 0;
+        font-size: 1.04rem;
+        line-height: 1.12;
       }
       #projects .card p {
-        line-height: 1.65;
-        margin: 0 0 8px;
+        font-size: .84rem;
+        line-height: 1.2;
+        margin: 0 0 2px;
       }
       /* Keep repository and model actions in identical rows on every card. */
       #projects .project-actions {
         display: grid;
-        grid-template-rows: minmax(38px, auto) 38px;
-        gap: 8px;
+        grid-template-rows: minmax(26px, auto) 26px;
+        gap: 1cm;
         margin-top: auto;
-        padding-top: 12px;
+        margin-bottom: 0.4in;
+        padding-top: 2px;
+        font-size: .84rem;
       }
       #projects .project-actions .repo-action {
         display: flex;
@@ -693,7 +703,7 @@
         display: flex;
         align-items: center;
         justify-content: flex-start;
-        min-height: 38px;
+        min-height: 26px;
         margin: 0;
       }
       #projects .project-actions .go .btn {
