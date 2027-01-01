@@ -654,6 +654,16 @@
         font-size: .88rem;
         text-align: right;
       }
+      .project-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.project-links .go {
+  display: contents;
+}
       @media (max-width: 900px) {
         #projects .card { flex-basis: calc((100% - 20px) / 2); }
       }
@@ -1372,20 +1382,20 @@
               chest X-ray pneumonia detection. The demo provides predictions
               with Grad-CAM heatmaps to highlight influential image regions.
             </p>
-            <a
-              href="https://github.com/ElshadayD/simclr-based--pnemonia-detector"
-              target="_blank"
-              rel="noopener"
-              >Explore repository ↗</a
-            >
-            <div class="go">
-              <a
-                class="btn"
-                href="https://huggingface.co/Elshaday/SimCLR_medical_image_classification"
-                target="_blank"
-                rel="noopener"
-                >Use model</a
-              >
+     <div class="project-links">
+  <a
+    href="https://github.com/ElshadayD/simclr-based--pnemonia-detector"
+    target="_blank"
+    rel="noopener"
+  >Explore repository ↗</a>
+
+  <a
+    class="btn"
+    href="https://huggingface.co/Elshaday/SimCLR_medical_image_classification"
+    target="_blank"
+    rel="noopener"
+  >Use model</a>
+</div>
             </div>
             <template class="shots"
               ><figure>
