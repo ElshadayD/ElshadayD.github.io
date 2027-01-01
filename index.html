@@ -597,16 +597,72 @@
       .grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-        gap: 16px;
+        gap: 20px;
       }
-      /* Display one project per row */
-#projects .grid {
-  grid-template-columns: 1fr;
-}
-
-#projects .card {
-  width: 100%;
-}
+      /* Projects carousel: show three cards at a time and advance one card per click. */
+      #projects .project-carousel {
+        display: grid;
+        grid-template-columns: 44px minmax(0, 1fr) 44px;
+        align-items: center;
+        gap: 12px;
+      }
+      #projects .grid {
+        display: flex;
+        min-width: 0;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        scrollbar-width: none;
+        gap: 22px;
+        padding: 2px;
+      }
+      #projects .grid::-webkit-scrollbar { display: none; }
+      #projects .card {
+        flex: 0 0 calc((100% - 44px) / 3);
+        min-width: 0;
+        height: auto;
+        padding: 18px;
+        border-radius: 16px;
+        gap: 8px;
+        scroll-snap-align: start;
+      }
+      #projects .carousel-arrow {
+        width: 42px;
+        height: 42px;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        background: var(--card);
+        color: var(--text);
+        font-size: 25px;
+        cursor: pointer;
+        box-shadow: 0 3px 12px rgba(0,0,0,.08);
+      }
+      #projects .carousel-arrow:hover { border-color: var(--p); color: var(--p); }
+      #projects .carousel-arrow:disabled { opacity: .28; cursor: default; }
+      @media (max-width: 900px) {
+        #projects .card { flex-basis: calc((100% - 22px) / 2); }
+      }
+      @media (max-width: 640px) {
+        #projects .project-carousel { grid-template-columns: 34px minmax(0, 1fr) 34px; gap: 6px; }
+        #projects .carousel-arrow { width: 34px; height: 34px; font-size: 20px; }
+        #projects .card { flex-basis: 100%; padding: 14px; }
+      }
+      #projects .cover {
+        aspect-ratio: 16 / 10;
+        margin-bottom: 8px;
+      }
+      #projects .card h3 {
+        margin: 4px 0 2px;
+        line-height: 1.3;
+      }
+      #projects .card p {
+        line-height: 1.65;
+        margin: 0 0 8px;
+      }
+      #projects .card > a {
+        margin-top: auto;
+        padding-top: 8px;
+      }
       .card,
       .row,
       .pub {
@@ -993,7 +1049,8 @@
             <div class="badge">AI Researcher · Addis Ababa, Ethiopia</div>
             <h1>Elshaday Desalegn Asfaw</h1>
             <p>
-              I am an AI Researcher at Addis Ababa University and Information Network Security Administration (INSA), working on
+              I am an AI Researcher at Addis Ababa University and the
+              Information Network Security Administration (INSA), working on
               natural language processing, speech recognition and machine
               learning for low-resource African languages. My work also spans
               deep learning and computer vision.
@@ -1176,8 +1233,11 @@
             </div>
             <h3>DubStudio</h3>
             <p>
-              Dubbing English videos into Amharic, from transcription to the
-              final video.
+              Converts English videos into Amharic-dubbed videos through an
+              end-to-end workflow: extracts the original audio, transcribes
+              the speech, translates the transcript, generates Amharic
+              narration with text-to-speech, and synchronizes the dubbed
+              audio with the video. Supports video uploads and YouTube links.
             </p>
             <a
               href="https://github.com/ElshadayD/amh-eng-dub"
@@ -1204,11 +1264,14 @@
             </div>
             <h3>AfarSpeech</h3>
             <p>
-              A workspace to transcribe, correct and evaluate Afar speech with
-              fine-tuned models.
+              An interactive workspace for working with Afar speech data.
+              Record or upload audio, generate transcripts with fine-tuned
+              speech-recognition models, review and correct the text, organize
+              recordings and datasets, and inspect transcription results to
+              support model evaluation and improvement.
             </p>
             <a
-              href="https://github.com/ElshadayD/lacuna-afar-finetuning"
+              href="https://github.com/ElshadayD/afarspeech.git"
               target="_blank"
               rel="noopener"
               >Explore repository ↗</a
@@ -1261,8 +1324,12 @@
             </div>
             <h3>SimCLR chest X-ray pneumonia detector</h3>
             <p>
-              Studying how self-supervised visual representations transfer
-              between medical and non-medical image data.
+              Explores self-supervised learning for medical image
+              classification. The project uses SimCLR to learn visual
+              representations from images, then evaluates how those features
+              transfer to chest X-ray pneumonia detection. A prediction
+              interface presents model outputs alongside Grad-CAM
+              visualizations to help inspect regions influencing a result.
             </p>
             <a
               href="https://github.com/ElshadayD/simclr-based--pnemonia-detector"
@@ -1288,7 +1355,8 @@
               </figure></template
             >
           </article>
-          <article class="card">
+
+<article class="card">
             <img
               class="cover"
               src="images/Screenshot From 2026-12-26 16-13-21.png"
@@ -1299,8 +1367,12 @@
             </div>
             <h3>Amharic Entity Intelligence &amp; Relationship Discovery</h3>
             <p>
-              Find who and what appears in Amharic documents, and how they are
-              connected.
+              An NLP application that extracts people, organizations and
+              other named entities from Amharic documents, then reveals the
+              relationships and connections among them. It brings together
+              corpus-level summaries, entity exploration, relationship
+              graphs, timelines, similar-document discovery and exportable
+              results to make unstructured Amharic text easier to investigate.
             </p>
             <a
               href="https://github.com/ElshadayD/amharic_entity_intelligence_and_relationship_discovery"
@@ -1311,7 +1383,7 @@
             <div class="go">
               <a
                 class="btn"
-                href="https://huggingface.co/Elshaday/Amharic-NER"
+                href="https://huggingface.co/Elshaday/amharic-xlm-roberta-base-ner"
                 target="_blank"
                 rel="noopener"
                 >Use model</a
@@ -1361,35 +1433,7 @@
               </figure></template
             >
           </article>
-          
-          
-          <article
-            class="card ongoing"
-            style="--glow: rgba(72, 177, 161, 0.12)"
-          >
-            <div class="idx">
-              <span>RESEARCH / 05</span><span>ONGOING RESEARCH</span>
-            </div>
-            <h3>Multilingual ASR for Ethiopian languages</h3>
-            <p>
-              Investigating multilingual and sequential fine-tuning strategies
-              across seven Ethiopian languages under limited compute resources.
-            </p>
-           <a
-              href="https://huggingface.co/Elshaday/mms-1b-all-7langs"
-              target="_blank"
-              rel="noopener"
-              style="margin-top: 0"
-              >Explore repository ↗</a
-            >     <div class="go">
-              <a
-                class="btn"
-                href="https://huggingface.co/Elshaday/amharic-adapted-mms-tigrinya-asr-model"
-                target="_blank"
-                rel="noopener"
-                >Use model</a
-              >
-          </article>
+
         </div>
         <p>
           <a class="l" href="https://github.com/ElshadayD?tab=repositories"
@@ -1442,452 +1486,4 @@
       >
         <img
           loading="lazy"
-          src="images/MLS.png"
-          alt="Machine Learning Specialization certificate"
-        />
-      </button>
-      <figcaption>
-        <strong>Machine Learning Specialization</strong>
-        <span>Stanford University and DeepLearning.AI, Jul 2023</span>
-      </figcaption>
-    </figure>
-
-    <figure>
-      <button
-        type="button"
-        aria-label="Enlarge National Cyber Security Conference: research paper presentation"
-      >
-        <img
-          loading="lazy"
-          src="images/cyber.png"
-          alt="National Cyber Security Conference: research paper presentation certificate"
-        />
-      </button>
-      <figcaption>
-        <strong>National Cyber Security Conference: research paper presentation</strong>
-        <span>INSA, Oct 2023</span>
-      </figcaption>
-    </figure>
-
-    <figure>
-      <button
-        type="button"
-        aria-label="Enlarge Hands-on NLP using Python"
-      >
-        <img
-          loading="lazy"
-          src="images/NLP.png"
-          alt="Hands-on NLP using Python certificate"
-        />
-      </button>
-      <figcaption>
-        <strong>Hands-on NLP using Python</strong>
-        <span>EC-Council, Jun 2023</span>
-      </figcaption>
-    </figure>
-
-    <figure>
-      <button
-        type="button"
-        aria-label="Enlarge Computer Vision with Python"
-      >
-        <img
-          loading="lazy"
-          src="images/cv.png"
-          alt="Computer Vision with Python certificate"
-        />
-      </button>
-      <figcaption>
-        <strong>Computer Vision with Python</strong>
-        <span>EC-Council, Nov 2023</span>
-      </figcaption>
-    </figure>
-
-    <figure>
-      <button
-        type="button"
-        aria-label="Enlarge Data Mining for Fraud Detection"
-      >
-        <img
-          loading="lazy"
-          src="images/mining.png"
-          alt="Data Mining for Fraud Detection certificate"
-        />
-      </button>
-      <figcaption>
-        <strong>Data Mining for Fraud Detection</strong>
-        <span>EC-Council, Nov 2023</span>
-      </figcaption>
-    </figure>
-
-    <figure>
-      <button
-        type="button"
-        aria-label="Enlarge Soft Skills Training"
-      >
-        <img
-          loading="lazy"
-          src="images/jobberman.png"
-          alt="Soft Skills Training certificate"
-        />
-      </button>
-      <figcaption>
-        <strong>Soft Skills Training</strong>
-        <span>Jobberman, Oct 2021</span>
-      </figcaption>
-    </figure>
-  </div>
-
-  <dialog id="zoom" aria-label="Certificate">
-    <form method="dialog">
-      <button>✕ Close</button>
-    </form>
-    <img alt="" />
-  </dialog>
-</section>
-
-      <section class="page" id="contact">
-        <h2>Contact</h2>
-        <div class="contact">
-          <a href="mailto:elshadaydesalegn14@gmail.com"
-            ><svg class="logo" viewBox="0 0 256 204" aria-hidden="true">
-              <defs>
-                <linearGradient
-                  id="gm2HzDbHcwG"
-                  x1="165"
-                  x2="165"
-                  y1="44"
-                  y2="166"
-                  gradientUnits="userSpaceOnUse"
-                >
-                  <stop stop-color="#60d673" />
-                  <stop offset=".17" stop-color="#42c868" />
-                  <stop offset=".39" stop-color="#0ebc5f" />
-                  <stop offset=".62" stop-color="#00a9bb" />
-                  <stop offset=".86" stop-color="#3c90ff" />
-                  <stop offset="1" stop-color="#3186ff" />
-                </linearGradient>
-                <linearGradient
-                  id="gm241ATXboZ"
-                  x1="8"
-                  x2="184"
-                  y1="46.13"
-                  y2="46.13"
-                  gradientUnits="userSpaceOnUse"
-                >
-                  <stop offset=".08" stop-color="#ff63a0" />
-                  <stop offset=".3" stop-color="#fc413d" />
-                  <stop offset=".5" stop-color="#fc413d" />
-                  <stop offset=".65" stop-color="#fc413d" />
-                  <stop offset=".72" stop-color="#fc5c30" />
-                  <stop offset=".86" stop-color="#feb10c" />
-                  <stop offset=".91" stop-color="#fec700" />
-                  <stop offset=".96" stop-color="#ffdb0f" />
-                </linearGradient>
-              </defs>
-              <path
-                fill="url(#gm2HzDbHcwG)"
-                d="M146 44h38v110c0 6.627-5.373 12-12 12h-20a6 6 0 0 1-6-6z"
-                transform="translate(-11.636 -37.818)scale(1.45454)"
-              />
-              <path
-                fill="#fc413d"
-                d="M55.273 26.182H0v160c0 9.638 7.816 17.454 17.455 17.454h29.09a8.727 8.727 0 0 0 8.728-8.728z"
-              />
-              <path
-                fill="url(#gm241ATXboZ)"
-                d="M39.226 30.456c-8.033-6.752-20.018-5.714-26.77 2.319c-6.752 8.032-5.714 20.017 2.319 26.77l76.078 63.949a8 8 0 0 0 10.295 0l76.078-63.95c8.032-6.752 9.07-18.737 2.318-26.77c-6.752-8.032-18.737-9.07-26.769-2.318L96 78.18z"
-                transform="translate(-11.636 -37.818)scale(1.45454)"
-              />
-            </svg>
-            Email</a
-          ><a href="https://github.com/ElshadayD" target="_blank" rel="noopener"
-            ><svg
-              class="logo"
-              viewBox="0 0 496 512"
-              aria-hidden="true"
-              style="color: var(--ink)"
-            >
-              <path
-                fill="currentColor"
-                d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"
-              />
-            </svg>
-            GitHub</a
-          ><a
-            href="https://huggingface.co/Elshaday"
-            target="_blank"
-            rel="noopener"
-            ><span aria-hidden="true">🤗</span> Hugging Face</a
-          ><a
-            href="https://www.linkedin.com/in/elsha-day/"
-            target="_blank"
-            rel="noopener"
-            ><svg
-              class="logo"
-              viewBox="0 0 448 512"
-              aria-hidden="true"
-              style="color: #0a66c2"
-            >
-              <path
-                fill="currentColor"
-                d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"
-              />
-            </svg>
-            LinkedIn</a
-          >
-        </div>
-      </section>
-    </main>
-
-    <script>
-      const $ = (i) => document.getElementById(i),
-        r = document.documentElement,
-        n = $("nav");
-      r.classList.add("js");
-      function theme(t) {
-        r.dataset.theme = t;
-        $("theme").textContent = t == "dark" ? "☀️" : "🌙";
-      }
-      let t = "light";
-      try {
-        t = localStorage.getItem("theme-v3") || t;
-      } catch (e) {}
-      theme(t);
-      $("theme").onclick = () => {
-        const x = r.dataset.theme == "dark" ? "light" : "dark";
-        theme(x);
-        try {
-          localStorage.setItem("theme-v3", x);
-        } catch (e) {}
-      };
-      $("menu").onclick = () =>
-        $("menu").setAttribute("aria-expanded", n.classList.toggle("open"));
-      const S = [...document.querySelectorAll("main>section")],
-        head = document.querySelector("header");
-      const fit = () => {
-        if (!n.classList.contains("open"))
-          r.style.setProperty("--head", head.offsetHeight + "px");
-      };
-      addEventListener("resize", fit);
-      fit();
-      function spy() {
-        let cur = S[0];
-        S.forEach((s) => {
-          if (s.getBoundingClientRect().top <= head.offsetHeight + 120) cur = s;
-        });
-        if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4)
-          cur = S[S.length - 1];
-        n.querySelectorAll("a").forEach((a) =>
-          a.classList.toggle("on", a.hash == "#" + cur.id),
-        );
-      }
-      addEventListener("scroll", spy, { passive: true });
-      spy();
-      n.onclick = (e) => {
-        if (e.target.closest("a")) {
-          n.classList.remove("open");
-          $("menu").setAttribute("aria-expanded", false);
-        }
-      };
-
-      const g = document.querySelector("#projects .grid"),
-        bar = document.createElement("div");
-      bar.className = "filters";
-      [
-        ["All", /./],
-        ["Speech", /speech|asr/i],
-        ["Language", /nlp|multilingual/i],
-        ["Vision", /vision/i],
-      ].forEach(([name, re], i) => {
-        const k = document.createElement("button");
-        k.textContent = name;
-        k.setAttribute("aria-pressed", !i);
-        k.onclick = () => {
-          bar
-            .querySelectorAll("button")
-            .forEach((x) => x.setAttribute("aria-pressed", x == k));
-          g.querySelectorAll(".card").forEach(
-            (c) => (c.hidden = !re.test(c.textContent)),
-          );
-        };
-        bar.append(k);
-      });
-      g.before(bar);
-
-      const q = (s) => document.querySelector(s);
-      if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
-        const w = [
-            "AI Researcher",
-            "Natural Language Processing",
-            "Speech Recognition",
-            "Machine Learning for African Languages",
-          ],
-          o = q("#typed");
-        let i = 0,
-          c = 0,
-          d = 1;
-        (function type() {
-          c += d;
-          o.textContent = w[i].slice(0, c);
-          let ms = d > 0 ? 70 : 35;
-          if (c == w[i].length) {
-            d = -1;
-            ms = 1800;
-          } else if (!c) {
-            d = 1;
-            i = (i + 1) % w.length;
-          }
-          setTimeout(type, ms);
-        })();
-        const cv = document.body.appendChild(document.createElement("canvas")),
-          x = cv.getContext("2d"),
-          size = () => {
-            cv.width = innerWidth;
-            cv.height = innerHeight;
-          };
-        size();
-        addEventListener("resize", size);
-        const P = Array.from({ length: 50 }, () => [
-          Math.random() * innerWidth,
-          Math.random() * innerHeight,
-          Math.random() - 0.5,
-          Math.random() - 0.5,
-        ]);
-        (function draw() {
-          x.clearRect(0, 0, cv.width, cv.height);
-          x.fillStyle = x.strokeStyle = "#5fae8d";
-          P.forEach((a, j) => {
-            a[0] = (a[0] + a[2] * 0.4 + cv.width) % cv.width;
-            a[1] = (a[1] + a[3] * 0.4 + cv.height) % cv.height;
-            x.globalAlpha = 0.5;
-            x.fillRect(a[0], a[1], 2, 2);
-            P.slice(j + 1).forEach((b) => {
-              const l = Math.hypot(a[0] - b[0], a[1] - b[1]);
-              if (l < 120) {
-                x.globalAlpha = (1 - l / 120) * 0.3;
-                x.beginPath();
-                x.moveTo(a[0], a[1]);
-                x.lineTo(b[0], b[1]);
-                x.stroke();
-              }
-            });
-          });
-          requestAnimationFrame(draw);
-        })();
-      }
-
-      const z = $("zoom");
-      document.querySelectorAll(".certs button").forEach(
-        (k) =>
-          (k.onclick = () => {
-            const a = k.firstChild,
-              b = z.querySelector("img");
-            b.src = a.src;
-            b.alt = a.alt;
-            z.showModal();
-          }),
-      );
-      z.onclick = (e) => {
-        if (e.target == z) z.close();
-      };
-      addEventListener("hashchange", () => z.close());
-
-      const INFO = {
-        DubStudio: [
-          "DubStudio is an Amharic voice studio that turns an English video into an Amharic dubbed version and shows both side by side.",
-          [
-            "Prepares the audio from the video",
-            "Transcribes the English speech",
-            "Translates the text into Amharic",
-            "Generates an Amharic voice",
-            "Matches the timing to the original",
-            "Creates the final dubbed video",
-          ],
-        ],
-        AfarSpeech: [
-          "AfarSpeech is a web app for Afar, a language with little labelled speech data. It brings transcription, correction, dataset building and evaluation into one place, using my fine-tuned speech recognition models.",
-          [
-            "Upload or record audio, then transcribe one file or a batch",
-            "Correct transcripts in an editor with audio playback, split and merge segments, and approve the result",
-            "View subtitles and analytics, and export text",
-            "Build datasets from reviewed transcripts and export training-ready packages",
-            "Compare output with a reference using word and character error rates",
-            "See recordings, progress and recent activity on a dashboard",
-          ],
-        ],
-        SimCLR: [
-          "Tests whether a ResNet-50 pretrained with SimCLR on everyday images (CIFAR-100) can classify chest X-rays. The repository also includes a demo app that predicts normal or pneumonia and shows a heatmap. It is a research demo, not for clinical use.",
-          [
-            "Fine-tuning the last block on X-rays: 84.29% test accuracy, pneumonia recall 0.99, normal recall 0.58",
-            "Linear evaluation on X-rays: 80.45% test accuracy",
-            "Linear evaluation on cats and dogs, for comparison: 80.93% test accuracy",
-          ],
-        ],
-        "Multilingual ASR": [
-          "Ongoing research on training speech recognition models for seven Ethiopian languages with limited computing resources, comparing multilingual and sequential fine-tuning.",
-          [],
-        ],
-        "Amharic Entity Intelligence & Relationship Discovery": [
-          "This app goes beyond tagging names in Amharic text. It shows who and what appears in a set of documents, where, and how they are connected. It runs on my Amharic-NER model from Hugging Face, with a FastAPI backend and a React frontend. It is a research demo, so results should be checked.",
-          [
-            "Finds people, organizations, locations and dates",
-            "Collects every mention across documents, with counts, confidence and context",
-            "Links entities that appear in the same document and ranks the strongest links",
-            "Shows an interactive graph you can drag and filter by type",
-            "Highlights entities in each document and finds similar documents",
-            "Summarizes top entities, types, locations and mentions per document",
-            "Exports to CSV, JSON and GraphML (for Gephi, yEd or Cytoscape)",
-          ],
-        ],
-      };
-      const pd = document.body.appendChild(document.createElement("dialog"));
-      pd.id = "info";
-      pd.innerHTML =
-        '<form method="dialog"><button>✕ Close</button></form><h3></h3><p></p><ul></ul><a class="l" target="_blank" rel="noopener">View repository</a><div class="gallery"></div>';
-      document.querySelectorAll("#projects .card").forEach((c) => {
-        const t = c.querySelector("h3").textContent,
-          k = Object.keys(INFO).find((k) => t.includes(k));
-        if (!k) return;
-        c.tabIndex = 0;
-        c.classList.add("open-card");
-        c.setAttribute("aria-haspopup", "dialog");
-        const open = () => {
-          const [s, l] = INFO[k],
-            a = c.querySelector("a"),
-            o = pd.querySelector("a");
-          pd.querySelector("h3").textContent = t;
-          pd.querySelector("p").textContent = s;
-          pd.querySelector("ul").replaceChildren(
-            ...l.map((x) =>
-              Object.assign(document.createElement("li"), { textContent: x }),
-            ),
-          );
-          o.hidden = !a;
-          if (a) o.href = a.href;
-          const gl = pd.querySelector(".gallery"),
-            tp = c.querySelector(".shots");
-          gl.replaceChildren(...(tp ? [tp.content.cloneNode(true)] : []));
-          const cov = gl.querySelector("[data-cover]");
-          if (cov) cov.src = c.querySelector(".cover").src;
-          pd.classList.toggle("wide", !!tp);
-          pd.showModal();
-          pd.scrollTop = 0;
-        };
-        c.onclick = (e) => {
-          if (!e.target.closest("a")) open();
-        };
-        c.onkeydown = (e) => {
-          if (e.target == c && (e.key == "Enter" || e.key == " ")) {
-            e.preventDefault();
-            open();
-          }
-        };
-      });
-      pd.onclick = (e) => {
-        if (e.target == pd) pd.close();
-      };
-      addEventListener("hashchange", () => pd.close());
-    </script>
-  </body>
-</html>
+          src="images/MLS
